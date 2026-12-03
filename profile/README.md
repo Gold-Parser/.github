@@ -1,42 +1,49 @@
-# GOLD Parsing System Community & Fan Organization
+# GOLD Parsing System Community (`Gold-Parser`)
 
-Welcome to the **GOLD Parser Community Organization** on GitHub! This space is dedicated to enthusiasts, compiler developers, and language designers who use and appreciate the [GOLD Parsing System](http://goldparser.org) created by Devin Cook.
+Welcome to the **Gold-Parser** GitHub organization! This community hub is dedicated to preserving, modernizing, and building open-source tools, compilers, and runtime engines around Devin Cook's [GOLD Parsing System](http://goldparser.org).
 
 ## About GOLD Parser
 
-**GOLD** is a free, multi-programming language parsing system that uses Deterministic Finite Automata (**DFA**) for lexical analysis and **LALR** state machines for syntax analysis. 
+**GOLD** is a free, multi-programming language parsing system that uses Deterministic Finite Automata (**DFA**) for lexical analysis and **LALR(1)** state machines for syntax analysis. 
 
-Unlike traditional parser generators (such as Lex/Yacc or ANTLR), GOLD completely separates the grammar definition from the source code. You design and compile your grammar once into an Enhanced Grammar Table (`.egt`) file, and then execute it using lightweight runtime engines across dozens of programming languages.
+Unlike traditional parser generators (such as Lex/Yacc or ANTLR), GOLD completely separates the grammar definition (`.grm`) from your application code. Grammars compile into self-contained binary tables (`.cgt` or `.egt`) that can be executed across different languages and platforms—or compiled directly on the fly using our standalone Java toolchains without needing the Windows-only GOLD Parser Builder.
 
-### Why We Love GOLD
-* **True Language Independence:** Write a single `.grm` file and parse it in C#, C++, Java, Python, Delphi, Rust, JavaScript, and more.
-* **Clean Grammar Files:** Zero embedded target-language code inside your BNF rules, keeping your language specifications pure and maintainable.
-* **Interactive Builder:** Test your grammar, visualize DFA/LALR state tables, and debug shift-reduce or reduce-reduce conflicts in real time using the GOLD Parser Builder.
+## Organization Repositories
 
-## What You Will Find Here
+We currently maintain two full-featured, modern **Java 21** implementations covering both major versions of the GOLD file format:
 
-This organization serves as a central hub to preserve, modernize, and share GOLD Parser resources:
+| Repository | GOLD Compatibility | Description |
+| :--- | :--- | :--- |
+| [**jgold-parser**](https://github.com/Gold-Parser/jgold-parser) | **GOLD 5.2** (`.egt` v5.0 & `.cgt` v1.0) | A modular GOLD-style LALR(1) parser generator, CLI, and runtime engine for Java 21. Supports Enhanced Grammar Tables (`.egt`), lexical groups, DFA minimization, `.pgt` & Pebble code generation, `.grm` formatting/linting, and an integrated Language Server (LSP) with VS Code support. |
+| [**jgoldie**](https://github.com/Gold-Parser/jgoldie) | **GOLD 3.4** (`.cgt` v1.0) | A complete Java 21 port of Nick Sabalausky's [Goldie](http://semitwist.com) engine. Features a standalone `.grm` grammar compiler (`grmc`), CGT inspection and decompilation (`cgt2grm`), multi-error recovery, rich Rust-style diagnostics, Graphviz DOT export, `.pgt`/Pebble skeleton generation, and an LSP server. |
 
-* **Community Engines:** Maintained and updated runtime engines for modern versions of C#, Python, TypeScript, Go, and C++.
-* **Grammar Library:** A curated collection of ready-to-use `.grm` files for popular programming languages, data formats (JSON, XML, SQL), and custom DSLs.
-* **Cross-Platform Tools:** CLI utilities, syntax highlighters (VS Code, Vim), and alternatives for running `.egt` files on Linux and macOS.
-* **Tutorials & Templates:** Step-by-step guides on building Abstract Syntax Trees (ASTs), error recovery strategies, and custom interpreters.
+### Key Highlights Across Our Toolchains
+* **No Windows Builder Required:** Both repositories include complete `.grm` meta-language compilers, DFA/LALR table generators, linters, and formatters that run natively on Linux, macOS, and Windows.
+* **Classic & Modern Templating:** Full compatibility with legacy GOLD Program Templates (`.pgt`) alongside automatic conversion to modern **Pebble** templates (`.peb`), including a static Java code generator that embeds state machines directly into source code.
+* **IDE Integration:** Built-in Language Server Protocol (LSP) implementations and Visual Studio Code extensions providing live diagnostics, FIRST/FOLLOW hover info, go-to-definition, and syntax highlighting for `.grm` files.
+* **Decompilation & Inspection:** Tools to inspect binary `.cgt`/`.egt` records, diff compiled tables against official GOLD Builder output, and reconstruct `.grm` grammars from compiled tables.
 
-## Quick Start
+## Getting Started
 
-1. **Design your grammar:** Open the **GOLD Parser Builder** and define your terminals and rules in a `.grm` file.
-2. **Compile to EGT:** Export your compiled tables into an Enhanced Grammar Table (`.egt`) file.
-3. **Pick an Engine:** Clone one of our runtime engine repositories for your target language.
-4. **Parse:** Load the `.egt` file into the engine and feed it your input stream to generate reductions.
+1. **Choose your target format:**
+   * Use [**jgold-parser**](https://github.com/Gold-Parser/jgold-parser) if you need **GOLD 5.2** (`.egt` v5.0) support and native lexical groups.
+   * Use [**jgoldie**](https://github.com/Gold-Parser/jgoldie) if you work with **GOLD 3.4** (`.cgt` v1.0) workflows or want compatibility with the Goldie ecosystem.
+   
+2. **Build from source:** Both projects use Maven and require **JDK 21+**:
+   ```bash
+   git clone https://github.com/Gold-Parser/jgold-parser
+   cd jgold-parser
+   mvn package
+   ```
+3. **Compile or parse:** Run the generated CLI JAR to compile `.grm` files, lint grammars for LALR conflicts, generate code skeletons, or parse input files directly.
 
 ## Contributing
 
-Whether you have written a new engine, modernized an old one, or created a useful `.grm` file, we welcome your contributions!
+Contributions from compiler enthusiasts and GOLD Parser users are always welcome!
+* **Engines & Ports:** Have a GOLD Parser runtime or compiler tool in another language (Rust, Go, C#, Python, TypeScript, etc.)? Reach out to host or link it here.
+* **Grammars & Templates:** Feel free to open issues or pull requests with sample `.grm` files, bug reports, or new `.pgt`/`.peb` templates.
 
-* **Share a Grammar:** Open a Pull Request in our `grammars` repository.
-* **Maintain an Engine:** Reach out via Discussions if you want to transfer or co-maintain a runtime engine repository.
-* **Report Issues:** Help us document quirks, edge cases, and workarounds for modern operating systems.
+## License & Disclaimer
 
-## Disclaimer
-
-This is an **unofficial fan and community-driven organization**. We are not formally affiliated with Devin Cook, though we owe a huge debt of gratitude to his work on the GOLD Parsing System. For original binaries and official documentation, please visit [goldparser.org](http://goldparser.org).
+* Both `jgold-parser` and `jgoldie` are licensed under the **LGPL-2.1 license**.
+* This is an **unofficial community and fan organization**. We are not formally affiliated with Devin Cook, though our work is built upon and inspired by his original GOLD Parsing System specification.
